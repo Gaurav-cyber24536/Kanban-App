@@ -7,7 +7,13 @@ import type { Task } from "@/lib/types";
 import { columns } from "@/lib/types";
 import { useBoardStore } from "@/store/board-store";
 
-export function CreateTaskDialog({ boardId, tasks }: { boardId: string; tasks: Task[] }) {
+export function CreateTaskDialog({
+  boardId,
+  tasks,
+}: {
+  boardId: string;
+  tasks: Task[];
+}) {
   const status = useBoardStore((state) => state.createTaskStatus);
   const close = useBoardStore((state) => state.closeCreateTask);
   const createTask = useCreateTask(boardId);
@@ -33,7 +39,9 @@ export function CreateTaskDialog({ boardId, tasks }: { boardId: string; tasks: T
       <section className="w-full max-w-lg rounded-lg border border-black/10 bg-white p-5 shadow-soft">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-black/50">{selectedColumn?.title}</p>
+            <p className="text-sm font-bold text-black/50">
+              {selectedColumn?.title}
+            </p>
             <h2 className="text-2xl font-black">Create task</h2>
           </div>
           <button
@@ -49,7 +57,13 @@ export function CreateTaskDialog({ boardId, tasks }: { boardId: string; tasks: T
             <span className="text-sm font-bold">Task title</span>
             <input
               value={title}
-              onChange={(event) => setTitle(event.target.value)}
+              onChange={(event) =>
+                setTitle(
+                  event.target.value.replace(/\b\w/g, (char) =>
+                    char.toUpperCase(),
+                  ),
+                )
+              }
               className="focus-ring mt-2 h-12 w-full rounded-md border border-black/10 px-4"
               placeholder="Write API schema"
               required
@@ -68,7 +82,9 @@ export function CreateTaskDialog({ boardId, tasks }: { boardId: string; tasks: T
             disabled={createTask.isPending}
             className="focus-ring inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-ink px-5 font-bold text-paper hover:bg-black"
           >
-            {createTask.isPending ? <LoaderCircle className="animate-spin" size={18} /> : null}
+            {createTask.isPending ? (
+              <LoaderCircle className="animate-spin" size={18} />
+            ) : null}
             Add task
           </button>
         </form>

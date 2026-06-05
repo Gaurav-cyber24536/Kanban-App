@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, LoaderCircle, LogIn, UserPlus } from "lucide-react";
+import { ArrowRight, LoaderCircle, LogIn, User2Icon, UserPlus } from "lucide-react";
 import * as yup from "yup";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { useAuth } from "@/hooks/use-auth";
@@ -55,6 +55,7 @@ export function AuthForm() {
   const [errors, setErrors] = useState<AuthErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const { user, loading } = useAuth();
+
 
   const isRegister = mode === "register";
   const title = useMemo(() => (isRegister ? "Create your account" : "Welcome back"), [isRegister]);
@@ -130,7 +131,7 @@ export function AuthForm() {
     <main className="grid min-h-screen place-items-center px-5 py-12">
       <section className="w-full max-w-md rounded-lg border border-black/10 bg-white p-6 shadow-soft">
         <Link href="/" className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-black/60 hover:text-ink">
-          Flowboard
+          Flowboard App
         </Link>
 
         <div className="mb-6 grid grid-cols-2 rounded-md border border-black/10 bg-paper p-1">
@@ -215,6 +216,11 @@ export function AuthForm() {
           </label>
 
           {message ? <p className="rounded-md bg-clay/10 px-3 py-2 text-sm font-semibold text-clay">{message}</p> : null}
+
+          
+          { !isRegister ? (
+            <button className="focus-ring inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-ink px-5 font-bold text-paper hover:bg-black"><User2Icon size={18}/> Admin login </button>
+          ):null}
 
           <button
             disabled={submitting || !isSupabaseConfigured}

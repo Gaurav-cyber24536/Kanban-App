@@ -79,7 +79,7 @@ function KanbanColumn({
   return (
     <section
       ref={setNodeRef}
-      className={`min-h-[28rem] rounded-lg border border-black/10 bg-white p-4 shadow-sm transition ${isOver ? "ring-4 ring-sky/35" : ""}`}
+      className={`min-h-[28rem] rounded-lg border border-black/10 bg-white p-4 shadow-sm transition ${isOver ? "ring-4 ring-sky/5" : ""}`}
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -89,7 +89,7 @@ function KanbanColumn({
         </div>
         <button
           onClick={onCreateTask}
-          className="focus-ring grid h-9 w-9 place-items-center rounded-md hover:bg-black/5"
+          className=" grid h-9 w-9 place-items-center rounded-md hover:bg-black/5"
           aria-label={`Create task in ${title}`}
         >
           <Plus size={17} />
